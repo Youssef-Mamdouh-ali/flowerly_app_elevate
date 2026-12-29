@@ -1,0 +1,3 @@
+class AppValidator {
+  AppValidator._();
+}
