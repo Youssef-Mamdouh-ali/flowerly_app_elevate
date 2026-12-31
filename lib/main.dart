@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'config/di/di.dart';
+import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
 
 void main() {
   configureDependencies();
@@ -13,6 +15,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Flowerly App');
+    return MaterialApp.router(
+      title: 'Flowerly App',
+      theme: AppTheme.light,
+      routerConfig: AppRouter.router,
+    );
   }
 }

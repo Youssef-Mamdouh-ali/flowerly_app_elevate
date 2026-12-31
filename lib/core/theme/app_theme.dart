@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 abstract final class AppTheme {
   static const double _buttonHeight = 48;
   static const double _fieldRadius = 4;
-  static const String _font = 'Inter';
 
   static ThemeData get light => ThemeData(
-    fontFamily: _font,
+    fontFamily: AppTextStyles.fontFamily,
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryBase)
         .copyWith(
           primary: AppColors.primaryBase,
@@ -21,7 +21,7 @@ abstract final class AppTheme {
     scaffoldBackgroundColor: AppColors.whiteBase,
 
     // AppBar
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: AppColors.whiteBase,
       surfaceTintColor: Colors.transparent,
       foregroundColor: AppColors.blackBase,
@@ -29,10 +29,7 @@ abstract final class AppTheme {
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleSpacing: 0,
-      titleTextStyle: TextStyle(
-        fontFamily: _font,
-        fontSize: 20,
-        fontWeight: FontWeight.w500,
+      titleTextStyle: AppTextStyles.medium20.copyWith(
         color: AppColors.blackBase,
       ),
     ),
@@ -41,7 +38,7 @@ abstract final class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       floatingLabelBehavior: FloatingLabelBehavior.always,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-      hintStyle: const TextStyle(fontSize: 14, color: AppColors.white70),
+      hintStyle: AppTextStyles.regular14.copyWith(color: AppColors.white70),
       labelStyle: const TextStyle(color: AppColors.gray),
       floatingLabelStyle: WidgetStateTextStyle.resolveWith(
         (states) => TextStyle(
@@ -50,7 +47,7 @@ abstract final class AppTheme {
               : AppColors.gray,
         ),
       ),
-      errorStyle: const TextStyle(fontSize: 12, color: AppColors.error),
+      errorStyle: AppTextStyles.regular12.copyWith(color: AppColors.error),
       enabledBorder: _border(AppColors.gray),
       focusedBorder: _border(AppColors.primaryBase),
       disabledBorder: _border(AppColors.white70),
@@ -68,7 +65,7 @@ abstract final class AppTheme {
         elevation: 0,
         minimumSize: const Size(64, _buttonHeight),
         shape: const StadiumBorder(),
-        textStyle: _buttonText,
+        textStyle: AppTextStyles.medium16,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -77,7 +74,7 @@ abstract final class AppTheme {
         side: const BorderSide(color: AppColors.gray),
         minimumSize: const Size(64, _buttonHeight),
         shape: const StadiumBorder(),
-        textStyle: _buttonText,
+        textStyle: AppTextStyles.medium16,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -86,20 +83,12 @@ abstract final class AppTheme {
         padding: EdgeInsets.zero,
         minimumSize: Size.zero,
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        textStyle: const TextStyle(
-          fontFamily: _font,
-          fontSize: 14,
+        textStyle: AppTextStyles.medium16.copyWith(
           decoration: TextDecoration.underline,
           decorationColor: AppColors.primaryBase,
         ),
       ),
     ),
-  );
-
-  static const TextStyle _buttonText = TextStyle(
-    fontFamily: _font,
-    fontSize: 16,
-    fontWeight: FontWeight.w500,
   );
 
   static OutlineInputBorder _border(Color color) => OutlineInputBorder(

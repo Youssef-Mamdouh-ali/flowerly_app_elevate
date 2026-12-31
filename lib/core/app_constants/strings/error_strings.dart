@@ -1,7 +1,4 @@
-class AppStrings {
-  AppStrings._();
-
-  // Errors
+abstract final class ErrorStrings {
   static const String noInternet =
       'No internet connection, please check your network';
   static const String timeout = 'Connection timed out, please try again';
@@ -9,5 +6,4 @@ class AppStrings {
   static const String badCertificate = 'Secure connection failed';
   static const String unexpectedError = 'Unexpected error, please try again';
   static const String somethingWentWrong = 'Something went wrong';
-  static const String message = 'message';
 }

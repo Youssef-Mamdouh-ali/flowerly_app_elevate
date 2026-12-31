@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flowerly_app_elevate/core/app_constants/app_strings.dart';
+import 'package:flowerly_app_elevate/core/app_constants/api_keys.dart';
+import 'package:flowerly_app_elevate/core/app_constants/strings/error_strings.dart';
 
 sealed class BaseResponse<T> {}
 
@@ -16,7 +17,7 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
 
   ErrorBaseResponse.fromError(Object? error)
     : message = error == null
-          ? AppStrings.somethingWentWrong
+          ? ErrorStrings.somethingWentWrong
           : _getErrorMsg(error);
 
   static String _getErrorMsg(Object error) {
@@ -26,27 +27,27 @@ class ErrorBaseResponse<T> extends BaseResponse<T> {
         case DioExceptionType.sendTimeout:
         case DioExceptionType.receiveTimeout:
         case DioExceptionType.transformTimeout:
-          return AppStrings.timeout;
+          return ErrorStrings.timeout;
         case DioExceptionType.connectionError:
-          return AppStrings.noInternet;
+          return ErrorStrings.noInternet;
         case DioExceptionType.badCertificate:
-          return AppStrings.badCertificate;
+          return ErrorStrings.badCertificate;
         case DioExceptionType.cancel:
-          return AppStrings.requestCancelled;
+          return ErrorStrings.requestCancelled;
         case DioExceptionType.badResponse:
           return _extractServerMessage(error.response?.data) ??
-              AppStrings.somethingWentWrong;
+              ErrorStrings.somethingWentWrong;
         case DioExceptionType.unknown:
-          return AppStrings.unexpectedError;
+          return ErrorStrings.unexpectedError;
       }
     }
-    return AppStrings.somethingWentWrong;
+    return ErrorStrings.somethingWentWrong;
   }
 
+  /// السيرفر بيرجع الخطأ في "error"، و "message" احتياطي.
   static String? _extractServerMessage(dynamic data) {
-    if (data is Map<String, dynamic> && data[AppStrings.message] is String) {
-      return data[AppStrings.message] as String;
-    }
-    return null;
+    if (data is! Map<String, dynamic>) return null;
+    final message = data[ApiKeys.error] ?? data[ApiKeys.message];
+    return message is String ? message : null;
   }
 }
