@@ -1,0 +1,22 @@
+{
+  "errors": {
+    "no_internet": "لا يوجد اتصال بالإنترنت، تأكد من الشبكة",
+    "timeout": "انتهت مهلة الاتصال، حاول مرة أخرى",
+    "request_cancelled": "تم إلغاء الطلب",
+    "bad_certificate": "فشل الاتصال الآمن",
+    "unexpected": "حدث خطأ غير متوقع، حاول مرة أخرى",
+    "something_went_wrong": "حدث خطأ ما"
+  },
+  "validation": {
+    "email_required": "البريد الإلكتروني مطلوب",
+    "invalid_email": "البريد الإلكتروني غير صحيح",
+    "password_required": "كلمة المرور مطلوبة",
+    "invalid_password": "كلمة المرور 8 أحرف على الأقل، بها حرف كبير وصغير ورقم ورمز",
+    "confirm_password_required": "من فضلك أكد كلمة المرور",
+    "passwords_do_not_match": "كلمتا المرور غير متطابقتين",
+    "name_required": "هذا الحقل مطلوب",
+    "invalid_name": "الاسم قصير جدًا",
+    "phone_required": "رقم الهاتف مطلوب",
+    "invalid_phone": "أدخل رقم هاتف صحيح"
+  }
+}
