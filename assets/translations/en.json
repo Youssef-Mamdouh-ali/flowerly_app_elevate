@@ -1,0 +1,22 @@
+{
+  "errors": {
+    "no_internet": "No internet connection, please check your network",
+    "timeout": "Connection timed out, please try again",
+    "request_cancelled": "Request was cancelled",
+    "bad_certificate": "Secure connection failed",
+    "unexpected": "Unexpected error, please try again",
+    "something_went_wrong": "Something went wrong"
+  },
+  "validation": {
+    "email_required": "Email is required",
+    "invalid_email": "This Email is not valid",
+    "password_required": "Password is required",
+    "invalid_password": "Password must be 8+ characters with upper, lower, number and symbol",
+    "confirm_password_required": "Please confirm your password",
+    "passwords_do_not_match": "Passwords do not match",
+    "name_required": "This field is required",
+    "invalid_name": "Name is too short",
+    "phone_required": "Phone number is required",
+    "invalid_phone": "Enter a valid phone number"
+  }
+}

@@ -1,61 +1,59 @@
-import '../app_constants/strings/validation_strings.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flowerly_app_elevate/generated/locale_keys.g.dart';
 
-class AppValidator {
-  AppValidator._();
+abstract final class AppValidator {
 
   static final RegExp _email = RegExp(r'^[\w.+-]+@([\w-]+\.)+[a-zA-Z]{2,}$');
-
   static final RegExp _password = RegExp(
     r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$',
   );
-
   static final RegExp _phone = RegExp(r'^(\+20|0)1[0125]\d{8}$');
 
   static String? email(String? value) {
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return ValidationStrings.emailRequired;
-    if (!_email.hasMatch(text)) return ValidationStrings.invalidEmail;
+    if (text.isEmpty) return LocaleKeys.validation_email_required.tr();
+    if (!_email.hasMatch(text)) return LocaleKeys.validation_invalid_email.tr();
     return null;
   }
 
   static String? password(String? value) {
     if (value == null || value.isEmpty) {
-      return ValidationStrings.passwordRequired;
+      return LocaleKeys.validation_password_required.tr();
     }
     if (!_password.hasMatch(value)) {
-      return ValidationStrings.invalidPassword;
+      return LocaleKeys.validation_invalid_password.tr();
     }
     return null;
   }
 
   static String? loginPassword(String? value) {
     if (value == null || value.isEmpty) {
-      return ValidationStrings.passwordRequired;
+      return LocaleKeys.validation_password_required.tr();
     }
     return null;
   }
 
   static String? confirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
-      return ValidationStrings.confirmPasswordRequired;
+      return LocaleKeys.validation_confirm_password_required.tr();
     }
     if (value != password) {
-      return ValidationStrings.passwordsDoNotMatch;
+      return LocaleKeys.validation_passwords_do_not_match.tr();
     }
     return null;
   }
 
   static String? name(String? value) {
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return ValidationStrings.nameRequired;
-    if (text.length < 2) return ValidationStrings.invalidName;
+    if (text.isEmpty) return LocaleKeys.validation_name_required.tr();
+    if (text.length < 2) return LocaleKeys.validation_invalid_name.tr();
     return null;
   }
 
   static String? phone(String? value) {
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return ValidationStrings.phoneRequired;
-    if (!_phone.hasMatch(text)) return ValidationStrings.invalidPhone;
+    if (text.isEmpty) return LocaleKeys.validation_phone_required.tr();
+    if (!_phone.hasMatch(text)) return LocaleKeys.validation_invalid_phone.tr();
     return null;
   }
 
