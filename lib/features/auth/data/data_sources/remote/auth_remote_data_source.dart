@@ -1,3 +1,3 @@
-class AuthRemoteDataSource {
+abstract interface class AuthRemoteDataSource {
 
 }

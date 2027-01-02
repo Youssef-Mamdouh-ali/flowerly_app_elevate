@@ -1,1 +1,1 @@
-class AuthRepo {}
+abstract interface class AuthRepo {}
